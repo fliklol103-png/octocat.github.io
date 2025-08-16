@@ -1,0 +1,56 @@
+import pygame
+import random
+
+# Инициализация
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("Minecraft Clone")
+
+# Текстуры (упрощённые)
+blocks = {
+    "grass": (34, 139, 34),
+    "dirt": (139, 69, 19),
+    "stone": (128, 128, 128)
+}
+
+# Генерация мира
+world = []
+for y in range(20):
+    row = []
+    for x in range(50):
+        if y < 5:
+            row.append("stone")
+        elif y < 10:
+            row.append("dirt")
+        else:
+            row.append("grass")
+    world.append(row)
+
+# Игрок
+player_x, player_y = 25, 10
+inventory = []
+
+# Главный цикл
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT: player_x -= 1
+            if event.key == pygame.K_RIGHT: player_x += 1
+            if event.key == pygame.K_UP: player_y -= 1
+            if event.key == pygame.K_DOWN: player_y += 1
+            if event.key == pygame.K_SPACE:  # Добыча блока
+                if 0 <= player_y < len(world) and 0 <= player_x < len(world[0]):
+                    inventory.append(world[player_y][player_x])
+                    world[player_y][player_x] = None
+
+    # Отрисовка
+    screen.fill((135, 206, 235))  # Небо
+    for y in range(len(world)):
+        for x in range(len(world[y])):
+            if world[y][x]:
+                pygame.draw.rect(screen, blocks[world[y][x]], (x*20, y*20, 20, 20))
+    
+    pygame.draw.rect(screen, (255, 0, 0), (player_x*20, play
